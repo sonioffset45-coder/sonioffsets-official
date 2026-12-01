@@ -1,0 +1,19 @@
+# The Next.js app lives in the client/ subdirectory and uses pnpm (pnpm-lock.yaml).
+# The Next.js adapter is declared below under [[plugins]].
+[build]
+  base = "client"
+  # Install from the lockfile first so the build works even when dependencies
+  # haven't been installed beforehand (e.g. CLI-driven builds). In Netlify CI
+  # this is a fast no-op because dependencies are already installed.
+  command = "pnpm install --frozen-lockfile && pnpm run build"
+  publish = ".next"
+
+# Netlify's Next.js adapter turns the .next output into a working site
+# (static assets + server handler). Declared explicitly because framework
+# auto-detection didn't apply it, which left the site serving 404s.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  # Next.js 16 requires Node >= 20.9
+  NODE_VERSION = "24"
